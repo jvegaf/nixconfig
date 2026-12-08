@@ -35,7 +35,7 @@
           engram.enable = true;
         };
 
-        communityTools.codegraph.enable = true;
+        # communityTools.codegraph.enable = true;
 
         persona = "Gentleman";
         # sdd.mode = "single";
