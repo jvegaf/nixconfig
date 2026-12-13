@@ -42,7 +42,10 @@
         };
 
         environment = {
-          systemPackages = with pkgs; [ xwayland-satellite ];
+          systemPackages = with pkgs; [
+            xwayland-satellite
+            wlr-randr
+          ];
           sessionVariables = {
             NIXOS_OZONE_WL = "1";
           };
