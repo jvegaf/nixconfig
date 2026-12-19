@@ -20,13 +20,15 @@
       includes = [
         <pkt/desktop-apps>
         <pkt/dev-tools>
-        <pkt/niri>
+        # <pkt/niri>
         <pkt/nixos-base>
-        <pkt/noctalia>
+        # <pkt/noctalia>
         # <pkt/noctalia-greeter>
         <pkt/ly>
         <pkt/terminal>
-        <pkt/gentle-ai>
+        <gentle-ai>
+        <stylix>
+        <x11>
       ];
 
       homeManager = {

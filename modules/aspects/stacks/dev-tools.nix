@@ -26,6 +26,7 @@
           wget
           nodejs
           just
+          nmap
 
           # gui
           # postman

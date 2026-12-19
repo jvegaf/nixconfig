@@ -10,7 +10,7 @@
     gentle-ai-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  pkt.gentle-ai = { inputs, ... }: {
+  den.aspects.gentle-ai = { inputs, ... }: {
 
     homeManager = {
 

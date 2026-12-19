@@ -16,7 +16,6 @@
               enhanced_diff_hl = true;
             };
           };
-          indent-blankline.enable = true;
           fidget.enable = true;
           lastplace.enable = true;
           grug-far.enable = true;
