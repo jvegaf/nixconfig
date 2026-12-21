@@ -69,31 +69,31 @@
       };
     }
     {
-      command = "move workspace ${ws.n10}";
+      command = "move workspace ${ws.n4}";
       criteria = {
         class = "vesktop";
       };
     }
     {
-      command = "move workspace ${ws.n1}";
+      command = "move workspace ${ws.n2}";
       criteria = {
         class = "qutebrowser";
       };
     }
     {
-      command = "move workspace ${ws.n1}";
+      command = "move workspace ${ws.n2}";
       criteria = {
         class = "Vivaldi";
       };
     }
     {
-      command = "move workspace ${ws.n1}";
+      command = "move workspace ${ws.n2}";
       criteria = {
         class = "firefox";
       };
     }
     {
-      command = "move workspace ${ws.n1}";
+      command = "move workspace ${ws.n2}";
       criteria = {
         class = "Brave-browser";
       };

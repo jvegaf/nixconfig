@@ -13,6 +13,7 @@ let
   up = "k";
   right = "l";
   terminal = "${getExe pkgs.kitty}";
+  browser = "${getExe pkgs.firefox}";
 in
 lib.mkForce {
   # === WM-Related ===
@@ -20,14 +21,14 @@ lib.mkForce {
   "${mod}+Shift+q" =
     "exec --no-startup-id kill -9 $(${getExe pkgs.xdotool} getwindowfocus getwindowpid)";
 
-  "${mod}+Return" = "exec --no-startup-id {$terminal} -e tmux";
-  "${mod}+Shift+Return" = "exec --no-startup-id {$terminal}";
+  "${mod}+Return" = "exec --no-startup-id ${terminal} -e tmux";
+  "${mod}+Shift+Return" = "exec --no-startup-id ${terminal}";
   "${mod}+w" = "layout toggle tabbed split";
   "${mod}+d" = "exec --no-startup-id ${menu}";
   "${mod}+Escape" =
-    "exec --no-startup-id i3-scratchpad -m 'D' -c '{$terminal} --class=st-drop_down -e tmux new -A -s float'";
+    "exec --no-startup-id i3-scratchpad -m 'D' -c '${terminal} --class=st-drop_down -e tmux new -A -s float'";
   "${mod}+grave" =
-    "exec --no-startup-id i3-scratchpad -m 'D' -c '{$terminal} --class=st-drop_down -e tmux new -A -s float'";
+    "exec --no-startup-id i3-scratchpad -m 'D' -c '${terminal} --class=st-drop_down -e tmux new -A -s float'";
 
   # === Window Focus ===
   "${mod}+${left}" = "focus left";
@@ -60,7 +61,7 @@ lib.mkForce {
   "${mod}+7" = "workspace ${ws.n7}";
   "${mod}+8" = "workspace ${ws.n8}";
   "${mod}+9" = "workspace ${ws.n9}";
-  "${mod}+e" = "workspace ${ws.n10}";
+  "${mod}+0" = "workspace ${ws.n10}";
 
   # Window movement between workspaces
   "${mod}+Shift+1" = "move container to workspace ${ws.n1}; workspace ${ws.n1}";
@@ -72,7 +73,7 @@ lib.mkForce {
   "${mod}+Shift+7" = "move container to workspace ${ws.n7}; workspace ${ws.n7}";
   "${mod}+Shift+8" = "move container to workspace ${ws.n8}; workspace ${ws.n8}";
   "${mod}+Shift+9" = "move container to workspace ${ws.n9}; workspace ${ws.n9}";
-  "${mod}+Shift+e" = "move container to workspace ${ws.n10}; workspace ${ws.n10}";
+  "${mod}+Shift+0" = "move container to workspace ${ws.n10}; workspace ${ws.n10}";
 
   # Session management
   "${mod}+r" = "reload";
@@ -102,11 +103,11 @@ lib.mkForce {
   "${mod}+apostrophe" = "floating toggle, sticky toggle";
 
   # Browser
-  "${mod}+b" = "exec --no-startup-id $BROWSER";
-  "${mod}+Shift+b" = "exec --no-startup-id $BROWSER --incognito";
+  "${mod}+b" = "exec --no-startup-id ${browser}";
+  "${mod}+Shift+b" = "exec --no-startup-id ${browser} --incognito";
 
   # File manager
-  "${mod}+t" = "exec --no-startup-id ${getExe pkgs.xfce.thunar}";
+  "${mod}+e" = "exec --no-startup-id ${getExe pkgs.xfce.thunar}";
 
   # Display management
   "${mod}+p" = "exec --no-startup-id ${getExe pkgs.autorandr} -c";

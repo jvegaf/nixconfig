@@ -30,8 +30,8 @@
       imports = [ inputs.noctalia.homeModules.default ];
 
       # repository avatars/wallpapers
-      home.file."Pictures/nixconfig-avatars".source = ./avatars;
-      home.file."Pictures/Wallpapers/nixconfig-wallpapers".source = ./wallpapers;
+      home.file."Pictures/nixconfig-avatars".source = ../avatars;
+      home.file."Pictures/Wallpapers/nixconfig-wallpapers".source = ../wallpapers;
 
       programs.noctalia = {
         enable = true;

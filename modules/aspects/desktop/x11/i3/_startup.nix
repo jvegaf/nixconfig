@@ -32,11 +32,11 @@
     }
 
     # KeePassXC
-    {
-      command = "sleep 5; ${pkgs.keepassxc}/bin/keepassxc-dmenu";
-      always = false;
-      notification = false;
-    }
+    # {
+    #   command = "sleep 5; ${pkgs.keepassxc}/bin/keepassxc-dmenu";
+    #   always = false;
+    #   notification = false;
+    # }
 
     # Keyd-mapper
     # {
@@ -72,7 +72,7 @@
       notification = false;
     }
     {
-      command = "${pkgs.feh}/bin/feh --bg-fill ${config.xdg.configHome}/.wal.jpg";
+      command = "${pkgs.feh}/bin/feh --bg-fill ~/Pictures/Wallpapers/nixconfig-wallpapers/8bit.jpeg";
       always = true;
       notification = false;
     }

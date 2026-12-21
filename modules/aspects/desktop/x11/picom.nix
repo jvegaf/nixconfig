@@ -8,7 +8,7 @@
         enable = true;
         backend = "glx";
         extraArgs = [
-          "--glx-no-stencil"
+          # "--glx-no-stencil"
         ];
         shadow = true;
         fade = true;

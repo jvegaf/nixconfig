@@ -5,6 +5,8 @@
     { pkgs, config, ... }:
     {
       home.packages = [ pkgs.feh ];
-      home.file."${config.xdg.configHome}/.wal.jpg".source = "${inputs.self.outPath}/res/" + "wal.jpg";
+      # repository avatars/wallpapers
+      home.file."Pictures/nixconfig-avatars".source = ../avatars;
+      home.file."Pictures/Wallpapers/nixconfig-wallpapers".source = ../wallpapers;
     };
 }
