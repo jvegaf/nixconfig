@@ -85,5 +85,9 @@
       };
     };
 
+    home.shellAliases = {
+      mx = "tmux";
+    };
+
   };
 }

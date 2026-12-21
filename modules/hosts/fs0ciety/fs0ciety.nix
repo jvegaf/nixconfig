@@ -27,8 +27,8 @@
         <pkt/ly>
         <pkt/terminal>
         <gentle-ai>
-        <stylix>
-        <x11>
+        # <x11>
+        <wayland>
       ];
 
       homeManager = {

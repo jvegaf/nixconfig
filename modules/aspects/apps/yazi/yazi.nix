@@ -66,6 +66,14 @@
                 desc = "Go to Nextcloud";
               }
               {
+                on = [
+                  "g"
+                  "c"
+                ];
+                run = "cd ~/Code";
+                desc = "Go to Code";
+              }
+              {
                 run = "plugin gvfs -- select-then-mount jump";
                 on = [
                   "M"

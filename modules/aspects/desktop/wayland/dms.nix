@@ -1,0 +1,197 @@
+{ inputs, __findFile, ... }:
+{
+  flake-file.inputs = {
+    dms.url = "github:duxlabs-dev/dux-shell/stable";
+    dms.inputs.nixpkgs.follows = "nixpkgs";
+    dms-plugin-registry.url = "github:duxlabs-dev/dux-plugin-registry";
+    dms-plugin-registry.inputs.nixpkgs.follows = "nixpkgs";
+  };
+  den.aspects.wayland._.dms = {
+    # includes = [ <wayland/vicinae> ];
+    nixos = {
+      imports = [
+        inputs.dms.nixosModules.dank-material-shell
+      ];
+      # binary cache
+      nix.settings = {
+        extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
+        extra-trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
+      };
+
+      services.power-profiles-daemon.enable = true;
+
+      programs.dank-material-shell = {
+        enable = true;
+        enableVPN = false;
+        enableAudioWavelength = false;
+        lockscreen.securityKey.enable = true;
+        systemd = {
+          enable = true;
+          restartIfChanged = true;
+        };
+      };
+    };
+    homeManager =
+      { pkgs, ... }:
+      {
+        imports = [
+          inputs.dms.homeModules.dank-material-shell
+          inputs.dms-plugin-registry.homeModules.dms-plugin-registry
+        ];
+
+        programs.dank-material-shell = {
+          enable = true;
+
+          systemd.enable = true;
+
+          settings = {
+            firstDayOfWeek = 1;
+            theme = "dark";
+            dynamicTheming = true;
+            clockDateFormat = " ";
+            controlCenterWidgets = {
+              battery.enable = true;
+              iddleInhibitor.enable = true;
+            };
+            soundNewNotification = false;
+            dankIslandBarId = "default";
+            dankIslandHomeLayout = [
+              {
+                id = "media";
+                enabled = true;
+              }
+              {
+                id = "weather";
+                enabled = true;
+              }
+              {
+                id = "clock";
+                enabled = true;
+              }
+              {
+                id = "status";
+                enabled = false;
+              }
+              {
+                id = "volume";
+                enabled = false;
+              }
+            ];
+            barConfigs = [
+              {
+                id = "default";
+                name = "Main Bar";
+                enabled = true;
+                position = 0;
+                screenPreferences = [
+                  "all"
+                ];
+                showOnLastDisplay = true;
+                leftWidgets = [
+                  "launcherButton"
+                  "workspaceSwitcher"
+                  "focusedWindow"
+                ];
+                centerWidgets = [
+                  "clock"
+                  "weather"
+                ];
+                rightWidgets = [
+                  "systemTray"
+                  "clipboard"
+                  "cpuUsage"
+                  "memUsage"
+                  "notificationButton"
+                  "battery"
+                  "controlCenterButton"
+                ];
+                spacing = 4;
+                innerPadding = 4;
+                bottomGap = 0;
+                transparency = 1;
+                widgetTransparency = 1;
+                squareCorners = false;
+                noBackground = false;
+                gothCornersEnabled = false;
+                gothCornerRadiusOverride = false;
+                gothCornerRadiusValue = 12;
+                borderEnabled = false;
+                borderColor = "surfaceText";
+                borderOpacity = 1;
+                borderThickness = 1;
+                fontScale = 1;
+                autoHide = false;
+                autoHideDelay = 250;
+                openOnOverview = false;
+                visible = true;
+                popupGapsAuto = true;
+                popupGapsManual = 4;
+              }
+            ];
+            dockConfigs = [
+              {
+                id = "dock";
+                name = "Dock";
+                enabled = false;
+              }
+            ];
+            # Add any other settings here
+          };
+
+          plugins = {
+            # Simply enable plugins by their ID (from the registry)
+            # dankBatteryAlerts.enable = true;
+            colorPickerDms.enable = true;
+            developerUtilities.enable = true;
+
+            webSearch = {
+              enable = true;
+              settings = {
+                searchEngines = {
+                  aliexpress = {
+                    name = "Aliexpress";
+                    icon = "unicode:🔍";
+                    url = "http://www.aliexpress.com/wholesale?SearchText=%s";
+                    keywords = [
+                      "aliex"
+                    ];
+                  };
+                };
+              };
+            };
+            screenCaptureToolbar.enable = true;
+            dankKDEConnect.enable = true;
+            dmsThemeSync.enable = true;
+            # Add plugin-specific settings
+            # mediaPlayer = {
+            #   enable = true;
+            #
+            #   # You can only define settings here if using the home-manager module
+            #   settings = {
+            #     preferredSource = "spotify";
+            #   };
+            # };
+          };
+
+          session = {
+            isLightMode = false;
+            idleInhibited = true;
+            weatherLocation = "Getafe, Comunidad de Madrid";
+            weatherCoordinates = "40.3070639,-3.7331808";
+            showThirdPartyPlugins = true;
+            # Add any other session state settings here
+          };
+
+          clipboardSettings = {
+            maxHistory = 25;
+            maxEntrySize = 5242880;
+            autoClearDays = 1;
+            clearAtStartup = true;
+            disabled = false;
+            disableHistory = false;
+            disablePersist = true;
+          };
+        };
+      };
+  };
+}

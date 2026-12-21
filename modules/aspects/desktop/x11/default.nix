@@ -13,6 +13,7 @@
       <x11/rofi>
       <x11/picom>
       <x11/wal>
+      <stylix>
     ];
     nixos =
       { pkgs, ... }:

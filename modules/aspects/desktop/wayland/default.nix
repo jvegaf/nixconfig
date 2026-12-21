@@ -7,33 +7,11 @@
 {
   den.aspects.wayland = {
     includes = [
-      <wayland/gnome>
+      # <wayland/gnome>
+      <wayland/mango>
       # <wayland/niri>
-      <wayland/kanshi>
+      # <wayland/kanshi>
     ];
-    nixos =
-      { pkgs, ... }:
-      {
-        services = {
-          desktopManager = {
-            gnome.enable = true;
-            plasma6.enable = false;
-          };
-        };
-
-        # programs.niri.enable = true;
-        # programs.xwayland.enable = true;
-
-        environment.gnome.excludePackages = with pkgs; [
-          totem
-          gnome-console
-          epiphany
-          foot
-          gedit
-          gnome-tour
-          papers
-        ];
-      };
     homeManager =
       { pkgs, ... }:
       {
@@ -44,6 +22,9 @@
           fuzzel
           wluma
 
+          # nautilus
+          # sushi
+          # parole
           wl-color-picker
           wl-clipboard
           qrencode

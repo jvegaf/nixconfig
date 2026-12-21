@@ -2,6 +2,28 @@
 {
   den.aspects.wayland._.gnome = {
     includes = [ <wayland/vicinae> ];
+    nixos =
+      { pkgs, ... }:
+      {
+        services = {
+          desktopManager = {
+            gnome.enable = true;
+          };
+        };
+
+        # programs.niri.enable = true;
+        # programs.xwayland.enable = true;
+
+        environment.gnome.excludePackages = with pkgs; [
+          totem
+          gnome-console
+          epiphany
+          foot
+          gedit
+          gnome-tour
+          papers
+        ];
+      };
     homeManager =
       { pkgs, ... }:
       {

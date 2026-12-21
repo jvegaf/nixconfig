@@ -5,7 +5,7 @@
     noctalia.url = "github:noctalia-dev/noctalia";
   };
 
-  pkt.noctalia = {
+  den.aspects.wayland._.noctalia = {
     nixos =
       { pkgs, ... }:
       {

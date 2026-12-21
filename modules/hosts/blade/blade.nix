@@ -21,10 +21,12 @@
         <pkt/desktop-apps>
         <pkt/openrazer>
         <pkt/dev-tools>
-        <pkt/niri>
         <pkt/nixos-base>
-        <pkt/noctalia>
-        <pkt/noctalia-greeter>
+        # <pkt/niri>
+        # <pkt/noctalia>
+        # <pkt/noctalia-greeter>
+        <pkt/ly>
+        <wayland>
         <pkt/terminal>
         <pkt/opencode>
       ];

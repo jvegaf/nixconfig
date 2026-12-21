@@ -11,7 +11,7 @@
   };
 
   # https://niri-wm.github.io/niri/index.html
-  pkt.niri = {
+  den.aspects.wayland._.niri = {
     includes = [
       <pkt/niri-input>
       <pkt/niri-keybinds>
@@ -21,6 +21,7 @@
       <pkt/niri-startup>
       <pkt/niri-window-rules>
       <pkt/niri-workspaces>
+      <wayland/noctalia>
     ];
 
     nixos =
@@ -40,6 +41,8 @@
           enable = true;
           # package = pkgs.niri-unstable;
         };
+
+        programs.xwayland.enable = true;
 
         environment = {
           systemPackages = with pkgs; [
