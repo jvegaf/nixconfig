@@ -21,8 +21,8 @@ lib.mkForce {
   "${mod}+Shift+q" =
     "exec --no-startup-id kill -9 $(${getExe pkgs.xdotool} getwindowfocus getwindowpid)";
 
-  "${mod}+Return" = "exec --no-startup-id ${terminal} -e tmux";
-  "${mod}+Shift+Return" = "exec --no-startup-id ${terminal}";
+  "${mod}+Return" = "exec --no-startup-id ${terminal}";
+  "${mod}+Shift+Return" = "exec --no-startup-id ${terminal} -e tmux";
   "${mod}+w" = "layout toggle tabbed split";
   "${mod}+d" = "exec --no-startup-id ${menu}";
   "${mod}+Escape" =
@@ -107,7 +107,7 @@ lib.mkForce {
   "${mod}+Shift+b" = "exec --no-startup-id ${browser} --incognito";
 
   # File manager
-  "${mod}+e" = "exec --no-startup-id ${getExe pkgs.xfce.thunar}";
+  "${mod}+e" = "exec --no-startup-id ${getExe pkgs.thunar}";
 
   # Display management
   "${mod}+p" = "exec --no-startup-id ${getExe pkgs.autorandr} -c";

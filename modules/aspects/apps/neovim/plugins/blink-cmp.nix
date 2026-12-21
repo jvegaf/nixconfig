@@ -43,7 +43,6 @@
                   "nerdfont"
                   "emoji"
                   "buffer"
-                  "tmux"
                 ];
                 providers = {
                   lsp = {

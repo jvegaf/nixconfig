@@ -57,9 +57,9 @@
 
     # Application workspace assignments
     {
-      command = "move workspace ${ws.n10}";
+      command = "move workspace ${ws.n1}";
       criteria = {
-        class = "com.github.th_ch.youtube_music";
+        class = "kitty";
       };
     }
     {
