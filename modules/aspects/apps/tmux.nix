@@ -83,11 +83,10 @@
           }
         ];
       };
-    };
 
-    home.shellAliases = {
-      mx = "tmux";
+      home.shellAliases = {
+        mx = "tmux";
+      };
     };
-
   };
 }

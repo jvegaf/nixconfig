@@ -9,6 +9,7 @@
     includes = [
       # <wayland/gnome>
       <wayland/mango>
+      <pkt/nautilus>
       # <wayland/niri>
       # <wayland/kanshi>
     ];
@@ -22,9 +23,7 @@
           fuzzel
           wluma
 
-          # nautilus
-          # sushi
-          # parole
+          parole
           wl-color-picker
           wl-clipboard
           qrencode

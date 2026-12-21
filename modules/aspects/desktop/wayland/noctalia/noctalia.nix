@@ -1,19 +1,22 @@
 { inputs, lib, ... }:
 {
   # https://docs.noctalia.dev/v5/
-  flake-file.inputs = {
-    noctalia.url = "github:noctalia-dev/noctalia";
+  flake-file.inputs.noctalia.url = "github:noctalia-dev/noctalia/cachix";
+
+  flake-file.nixConfig = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+
   };
 
   den.aspects.wayland._.noctalia = {
     nixos =
       { pkgs, ... }:
       {
-        # binary cache
-        nix.settings = {
-          substituters = [ "https://noctalia.cachix.org" ];
-          trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
-        };
+        programs.noctalia.enable = true;
+        programs.noctalia.systemd.enable = true;
 
         environment.systemPackages = [
           inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -30,8 +33,8 @@
       imports = [ inputs.noctalia.homeModules.default ];
 
       # repository avatars/wallpapers
-      home.file."Pictures/nixconfig-avatars".source = ../avatars;
-      home.file."Pictures/Wallpapers/nixconfig-wallpapers".source = ../wallpapers;
+      home.file."Pictures/nixconfig-avatars".source = ../../avatars;
+      home.file."Pictures/Wallpapers/nixconfig-wallpapers".source = ../../wallpapers;
 
       programs.noctalia = {
         enable = true;

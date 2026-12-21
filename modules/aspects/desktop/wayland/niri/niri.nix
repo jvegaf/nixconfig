@@ -6,8 +6,13 @@
 }:
 {
   # https://codeberg.org/BANanaD3V/niri-nix
-  flake-file.inputs = {
-    niri-nix.url = "git+https://codeberg.org/BANanaD3V/niri-nix";
+
+  flake-file.inputs.niri-nix.url = "git+https://codeberg.org/BANanaD3V/niri-nix";
+  flake-file.nixConfig = {
+    extra-substituters = [ "https://niri-nix.cachix.org" ];
+    extra-trusted-public-keys = [
+      "niri-nix.cachix.org-1:SvFtqpDcf7Sm1SMJdby1/+Y+6f3Yt3/3PMcSTKPJNJ0="
+    ];
   };
 
   # https://niri-wm.github.io/niri/index.html
@@ -28,12 +33,6 @@
       { pkgs, ... }:
       {
         imports = [ inputs.niri-nix.nixosModules.default ];
-
-        # binary cache
-        nix.settings = {
-          substituters = [ "https://niri-nix.cachix.org" ];
-          trusted-public-keys = [ "niri-nix.cachix.org-1:SvFtqpDcf7Sm1SMJdby1/+Y+6f3Yt3/3PMcSTKPJNJ0=" ];
-        };
 
         # Niri package overlay
         # nixpkgs.overlays = [ inputs.niri-nix.overlays.niri-nix ];

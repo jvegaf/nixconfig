@@ -24,7 +24,7 @@
           # https://apps.gnome.org/
           gnome-calculator
           gnome-disk-utility
-          gnome-font-viewer
+          # gnome-font-viewer
 
           firefox
           tor-browser
@@ -32,6 +32,8 @@
           qbittorrent
           telegram-desktop
           vlc
+          rustdesk-flutter
+          karere
         ];
       };
 

@@ -6,18 +6,17 @@
     dms-plugin-registry.url = "github:duxlabs-dev/dux-plugin-registry";
     dms-plugin-registry.inputs.nixpkgs.follows = "nixpkgs";
   };
+  flake-file.nixConfig = {
+    extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
+    extra-trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
+  };
+
   den.aspects.wayland._.dms = {
     # includes = [ <wayland/vicinae> ];
     nixos = {
       imports = [
         inputs.dms.nixosModules.dank-material-shell
       ];
-      # binary cache
-      nix.settings = {
-        extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
-        extra-trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
-      };
-
       services.power-profiles-daemon.enable = true;
 
       programs.dank-material-shell = {

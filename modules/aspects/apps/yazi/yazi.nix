@@ -5,22 +5,19 @@
   ...
 }:
 {
-  flake-file.inputs.yazi = {
-    url = "github:sxyazi/yazi";
-    inputs.nixpkgs.follows = "nixpkgs";
+
+  flake-file.inputs.yazi.url = "github:sxyazi/yazi";
+  flake-file.inputs.yazi.inputs.nixpkgs.follows = "nixpkgs";
+  flake-file.nixConfig = {
+    extra-substituters = [ "https://yazi.cachix.org" ];
+    extra-trusted-public-keys = [ "yazi.cachix.org-1:Dcdz63NZKfvUCbDGngQDAZq6kOroIrFoyO064uvLh8k=" ];
+
   };
 
   pkt.yazi = {
     includes = [
       <pkt/yazi-plugins>
     ];
-
-    nixos = {
-      nix.settings = {
-        extra-substituters = [ "https://yazi.cachix.org" ];
-        extra-trusted-public-keys = [ "yazi.cachix.org-1:Dcdz63NZKfvUCbDGngQDAZq6kOroIrFoyO064uvLh8k=" ];
-      };
-    };
 
     homeManager =
       {
@@ -62,8 +59,8 @@
                   "g"
                   "n"
                 ];
-                run = "cd ~/Nextcloud";
-                desc = "Go to Nextcloud";
+                run = "cd ~/nixconfig";
+                desc = "Go to Nix Config";
               }
               {
                 on = [

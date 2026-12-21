@@ -129,15 +129,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797865311,
-        "narHash": "sha256-qSrIU3QffKhU1CXhHFBKtSTxpWbjlF8AT/bbu2CZ3bo=",
+        "lastModified": 1797622960,
+        "narHash": "sha256-fZ/ghRDW7DhYP9y4jI8hvlNP8E4q0AAnp2XG+VDycrc=",
         "owner": "duxlabs-dev",
         "repo": "dux-shell",
-        "rev": "561c6e2dad273f7ff378e990e0388d8dfca955a7",
+        "rev": "52f8e6d44ec9b71078787df55e31fa548709e003",
         "type": "github"
       },
       "original": {
         "owner": "duxlabs-dev",
+        "ref": "stable",
         "repo": "dux-shell",
         "type": "github"
       }
@@ -392,11 +393,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797865271,
-        "narHash": "sha256-IAti48yLz9RP5cO9wMcuCuJc2j+z9lZKLhUg9wGCrV4=",
+        "lastModified": 1797892376,
+        "narHash": "sha256-4yKB1RCgwyElEmeFTYvW0huX53q2PkO23RJDlev6fhk=",
         "owner": "0xErwin1",
         "repo": "gentle-ai-nix",
-        "rev": "984098186fa9d96c214a2932726046f81371805a",
+        "rev": "bed94a1badfe013e254cac250be6480e623ab397",
         "type": "github"
       },
       "original": {
@@ -452,11 +453,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797815796,
-        "narHash": "sha256-DVhh6FBWhNCP/NzgtHKktI8FXm163JDjpX1DCwShFcg=",
+        "lastModified": 1797895189,
+        "narHash": "sha256-2V/4Rjnoj03zHPd8u4Y1iREXmCli9cF/SktcbP6Ge4I=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "1292bd7ad19090ec8257dbbc5ad5eda19e065f0a",
+        "rev": "85679df5b9599b65f9585b2cd0a763839bc3b5e5",
         "type": "github"
       },
       "original": {
@@ -651,15 +652,16 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797793478,
-        "narHash": "sha256-nGXTmXryp3BAT0o1+9aIglZamMt4WvRBkyfuPrqsJdA=",
+        "lastModified": 1797880384,
+        "narHash": "sha256-tZXP8XZSMiMuZqwcfOG624w2TnzwPvjw+XQy3TlAx2c=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "8d0b311c9200c1e0aa4df0c62c4e2a88c406c93c",
+        "rev": "454e206ebf0303e69e9ad491cd95cf00dbd01055",
         "type": "github"
       },
       "original": {
         "owner": "noctalia-dev",
+        "ref": "cachix",
         "repo": "noctalia",
         "type": "github"
       }

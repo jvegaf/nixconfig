@@ -1,17 +1,12 @@
 {
   # https://github.com/sharkdp/bat
   pkt.bat = {
-    homeManager.programs = {
-      bat = {
-        enable = true;
-        # config = {
-        #   theme = "Dracula";
-        # };
-      };
+    homeManager = {
+      programs.bat.enable = true;
 
-      bash.shellAliases.cat = "bat";
-      zsh.shellAliases.cat = "bat";
-      fish.shellAliases.cat = "bat";
+      home.shellAliases = {
+        b = "bat";
+      };
     };
   };
 }
