@@ -33,6 +33,8 @@
           defaultSopsFormat = "yaml";
           defaultSopsFile = self + /secrets/secrets.yaml;
           age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
+
+          secrets.opencode_go_api_key = { };
         };
       };
   };
