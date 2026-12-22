@@ -17,11 +17,11 @@
         ];
 
         keymaps = [
-          {
-            key = "<leader>e";
-            action.__raw = "function() Snacks.explorer() end";
-            options.desc = "File Tree";
-          }
+          # {
+          #   key = "<leader>e";
+          #   action.__raw = "function() Snacks.explorer() end";
+          #   options.desc = "File Tree";
+          # }
           {
             key = "<leader><space>";
             action.__raw = "function() Snacks.picker.smart() end";
@@ -312,11 +312,11 @@
               };
               picker = {
                 enabled = true;
-                sources = {
-                  explorer = {
-                    auto_close = true;
-                  };
-                };
+                # sources = {
+                #   explorer = {
+                #     auto_close = true;
+                #   };
+                # };
                 win = {
                   input = {
                     keys.__raw = ''
