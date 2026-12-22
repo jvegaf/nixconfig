@@ -34,6 +34,8 @@
           vlc
           rustdesk-flutter
           karere
+          sops
+          age
         ];
       };
 

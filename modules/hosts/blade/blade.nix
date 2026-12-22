@@ -47,7 +47,7 @@
         environment = {
           systemPackages = with pkgs; [
 
-            nvtopPackages.full # Monitor de GPU
+            nvtop # Monitor de GPU
 
             brightnessctl
             smartmontools

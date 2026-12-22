@@ -63,6 +63,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     pixie-sddm.url = "github:xCaptaiN09/pixie-sddm";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     stylix.url = "github:danth/stylix";
     yazi = {
       url = "github:sxyazi/yazi";

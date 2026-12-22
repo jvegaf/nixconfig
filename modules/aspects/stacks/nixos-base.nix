@@ -19,6 +19,7 @@
       <pkt/breeze-cursors>
       <pkt/papirus-icons>
       <pkt/ssh>
+      <sops>
     ];
   };
 }

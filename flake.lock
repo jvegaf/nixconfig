@@ -490,11 +490,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1797864973,
-        "narHash": "sha256-qfrcyUDVXhO1LxmF+QDRDqaU68fmXv+xV/35E/Y2ou0=",
+        "lastModified": 1797896006,
+        "narHash": "sha256-M6udyitgXlP+QtbPe5lIjJzDsTdbvs0rBFWejGPHecY=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "0429fd582639220b0f7f14b9e4c7854d84b50157",
+        "rev": "f47d5745d8f97e5541f9a774f592c79d691f8dd1",
         "type": "github"
       },
       "original": {
@@ -508,11 +508,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797811358,
-        "narHash": "sha256-zJaVw2KdSeTUgyzCTBtD9jbg8NI+kdUMHtENiycACi0=",
+        "lastModified": 1797897753,
+        "narHash": "sha256-F0rMssMBgjwwvBmpfLdnrmW2T3gG6jLu/YYndJ3OkEc=",
         "ref": "refs/heads/main",
-        "rev": "01b069b54403c07f1c118c06804170fe069cc139",
-        "revCount": 239,
+        "rev": "20d9bd9545e7bd279f83ff2c865dd02d593d2ead",
+        "revCount": 240,
         "type": "git",
         "url": "https://codeberg.org/BANanaD3V/niri-nix"
       },
@@ -749,6 +749,7 @@
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "pixie-sddm": "pixie-sddm",
+        "sops-nix": "sops-nix",
         "stylix": "stylix",
         "yazi": "yazi"
       }
@@ -794,6 +795,26 @@
       "original": {
         "owner": "wlrfx",
         "repo": "scenefx",
+        "type": "github"
+      }
+    },
+    "sops-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796704025,
+        "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "sops-nix",
         "type": "github"
       }
     },

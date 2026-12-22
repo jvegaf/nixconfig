@@ -7,7 +7,7 @@
       <den/mutual-provider>
     ];
 
-    nixos = {
+    nixos = { pkgs, ... }: {
       system.stateVersion = "26.11";
 
       nixpkgs.config.allowUnfree = true;
