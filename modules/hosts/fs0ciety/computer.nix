@@ -1,4 +1,12 @@
 {
+  inputs,
+  lib,
+  __findFile,
+  ...
+}:
+{
+  flake-file.inputs.hardware.url = "github:NixOS/nixos-hardware/master";
+
   den.aspects.fs0ciety-computer = {
     nixos =
       {
@@ -8,6 +16,7 @@
       }:
       {
         imports = [
+          (inputs.hardware + "/common/cpu/intel/kaby-lake")
           ./_hardware.nix
         ];
 
@@ -35,18 +44,21 @@
           };
         };
 
+        services.xserver.videoDrivers = [ "nvidia" ];
+
         hardware = {
           enableRedistributableFirmware = true;
           nvidia = {
-            open = true;
-            nvidiaPersistenced = true;
-            package = config.boot.kernelPackages.nvidiaPackages.latest;
+            open = false;
+            # nvidiaPersistenced = true;
+            package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
             powerManagement.enable = true;
             modesetting.enable = true;
             nvidiaSettings = true;
             prime = {
-              offload.enable = false;
-              sync.enable = true;
+              offload.enable = true;
+              offload.enableOffloadCmd = true;
+              sync.enable = false;
               intelBusId = "PCI:0:2:0";
               nvidiaBusId = "PCI:1:0:0";
             };
@@ -58,12 +70,12 @@
               # Vulkan support
               # vulkan-validation-layers dropped: debug-only layer, broken build on
               # nixpkgs 1.4.350.0 (update_deps.py git-clones in the sandbox).
-              vulkan-loader
-              vulkan-tools
+              # vulkan-loader
+              # vulkan-tools
 
               # Video acceleration
-              libva-vdpau-driver
-              nvidia-vaapi-driver
+              # libva-vdpau-driver
+              # nvidia-vaapi-driver
 
               # Intel iGPU video decode (Optimus: the Intel chip drives the panel and
               # should do video, leaving the dGPU idle). Without this there is NO
